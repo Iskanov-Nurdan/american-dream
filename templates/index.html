@@ -5,6 +5,7 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
@@ -20,10 +21,10 @@
   <link rel="stylesheet" href="{% static 'style/swiper.css' %}">
   <link rel="stylesheet" href="{% static 'style/modal.css' %}">
   <link rel="stylesheet" href="{% static 'style/modalSign.css' %}">
- 
+
 </head>
 
-<body class="modal-open"> 
+<body class="modal-open">
   <div class="hero home container">
 
     <header>
@@ -60,6 +61,9 @@
             <a class="burger-menu__nav_nav btn" href="#questions">Записаться</a>
           </div>
         </div>
+
+
+        
       </div>
     </header>
     <h1 class="title">{{settings.title_banner|safe}}</h1>
@@ -84,7 +88,7 @@
               <p>{{ settings.description_about2|safe }}</p>
             </div>
           </div>
-          <div style="background-image: url({% static 'img/fon.png' %});" class="about_group_top_right">
+          <div style="background-image: url({% static 'img/fon.png' %})" class="about_group_top_right">
             <h4>{{ settings.description_about3|safe }}</h4>
           </div>
         </div>
@@ -93,7 +97,8 @@
             <img id="B1" src="{% static 'img/aboutUs/BECB1HIGHTER.png' %}" alt="vector">
             <img id="B2" src="{% static 'img/aboutUs/BECB2VONTAGE.png' %}" alt="vector">
             <img id="DUOLINGO" src="{% static 'img/aboutUs/DUOLINGO.png' %}" alt="vector">
-            <img id="IELTS" src="{% static 'img/aboutUs/IELTS.png' %}" alt="vector">
+            <img id="IELTS" src="{% static 'img/aboutUs/IELTS.png' %}" alt
+          тркпц="vector">
             <img id="SAT" src="{% static 'img/aboutUs/SAT.png' %}" alt="vector">
             <img id="V1" src="{% static 'img/aboutUs/VEC1.png' %}" alt="vector">
             <img id="V2" src="{% static 'img/aboutUs/VEC2.png' %}" alt="vector">
@@ -114,230 +119,234 @@
 
 
 
-<section id="courses">
-  <div class="container">
-    <div class="courses_head">
-      <h2 class="title_h2">Популярные курсы</h2>
-      <div class="swiper-navigation">
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
+  <section id="courses">
+    <div class="container">
+      <div class="courses_head">
+        <h2 class="title_h2">Популярные курсы</h2>
+        <div class="swiper-navigation">
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="swiper courses-slider">
-      <div class="swiper-wrapper">
-        {% for course in courses %}
-        <div class="swiper-slide">
-          <div class="card" >
-            <div class="card_img">
-              <div>
-                <p>{{ course.direction }}</p>
-                <h5>{{ course.title }}</h5>
-              </div>
-              <img src="{{ course.photo.url }}" style="width: 100px; height: 100px;" alt="{{ course.title }}">
-            </div>
-            <ul class="card_list">
-              {% for program in course.programs.all %}
-                <li>{{ program.title }}</li>
-              {% empty %}
-                <li>Нет программ</li>
-              {% endfor %}
-            </ul>
-            <div class="card_discount">
-              <div class="card_discount_head">
+      <div class="swiper courses-slider">
+        <div class="swiper-wrapper">
+          {% for course in courses %}
+          <div class="swiper-slide">
+            <div class="card">
+              <div class="card_img">
                 <div>
-                  <p class="card_discount_title line-through">{{ course.price }} сом</p>
-                  <p class="card_discount_title">{{ course.discounted_price }} сом</p>
+                  <p>{{ course.direction }}</p>
+                  <h5>{{ course.title }}</h5>
                 </div>
-                <div class="card_price_minus">{{ course.discount_percent }}%</div>
+                <img src="{{ course.photo.url }}" style="width: 100px; height: 100px;" alt="{{ course.title }}">
               </div>
-              <div class="card_price">
-                <h1 class="card_price_n">{{ course.monthly_price }}</h1>
-                <p class="card_price_som">сом/мес,</p>
-              </div>
-            </div>
-            <div class="card_btn">
-              <a href="#modal-{{ course.id }}" class="detailed modal-trigger">Подробнее</a>
-              <a href="#modal-sign-{{ course.id }}" class="signup modal-trigger">Записаться</a>
-            </div>
-          </div>
-        </div>
-        <!-- Модалка "Подробнее" -->
-        <div class="modal modal_det" id="modal-{{ course.id }}" style="display: none;">
-          <div class="modal_overlay container">
-            <div class="modal_box">
-              <button class="modal_close" data-close="modal-{{ course.id }}">×</button>
-              <div class="modal_text">
-                <div class="modal_hero">
-                  <h2 class="modal_title">{{ course.title }}</h2>
-                  <p class="modal_direction">{{ course.direction }}</p>
-                  <img src="{{ course.photo.url }}" alt="{{ course.title }}" class="modal_img">
-                </div>
-                <div class="modal_description">
-                  {{ course.title_model|safe }}
-                  {{ course.description_model|safe }}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Модалка "Записаться" -->
-        <div class="modal modal_sign" id="modal-sign-{{ course.id }}" style="display: none;">
-          <div class="modal_overlay container">
-            <div class="modal_box">
-              <button class="modal_close" data-close="modal-sign-{{ course.id }}">×</button>
-              <div class="modalSign_hero">
-                <div class="card">
-                  <div class="card_img">
-                    <div>
-                      <p class="modal_texte">{{ course.direction }}</p>
-                      <h5 class="modal_texte">{{ course.title }}</h5>
-                    </div>
-                    <img src="{{ course.photo.url }}" style="width: 50px; height: 50px;" alt="{{ course.title }}">
+              <ul class="card_list">
+                {% for program in course.programs.all %}
+                <li>{{ program.title }}</li>
+                {% empty %}
+                <li>Нет программ</li>
+                {% endfor %}
+              </ul>
+              <div class="card_discount">
+                <div class="card_discount_head">
+                  <div>
+                    <p class="card_discount_title line-through">{{ course.price }} сом</p>
+                    <p class="card_discount_title">{{ course.discounted_price }} сом</p>
                   </div>
-                  <div class="card_discount">
-                    <div class="card_discount_head">
+                  <div class="card_price_minus">{{ course.discount_percent }}%</div>
+                </div>
+                <div class="card_price">
+                  <h1 class="card_price_n">{{ course.monthly_price }}</h1>
+                  <p class="card_price_som">сом/мес,</p>
+                </div>
+              </div>
+              <div class="card_btn">
+                <a href="#modal-{{ course.id }}" class="detailed modal-trigger">Подробнее</a>
+                <a href="#modal-sign-{{ course.id }}" class="signup modal-trigger">Записаться</a>
+              </div>
+            </div>
+          </div>
+          <!-- Модалка "Подробнее" -->
+          <div class="modal modal_det" id="modal-{{ course.id }}" style="display: none;">
+            <div class="modal_overlay container">
+              <div class="modal_box">
+                <button class="modal_close" data-close="modal-{{ course.id }}">×</button>
+                <div class="modal_text">
+                  <div class="modal_hero">
+                    <h2 class="modal_title">{{ course.title }}</h2>
+                    <p class="modal_direction">{{ course.direction }}</p>
+                    <img src="{{ course.photo.url }}" alt="{{ course.title }}" class="modal_img">
+                  </div>
+                  <div class="modal_description">
+                    {{ course.title_model|safe }}
+                    {{ course.description_model|safe }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Модалка "Записаться" -->
+          <div class="modal modal_sign" id="modal-sign-{{ course.id }}" style="display: none;">
+            <div class="modal_overlay container">
+              <div class="modal_box">
+                <button class="modal_close" data-close="modal-sign-{{ course.id }}">×</button>
+                <div class="modalSign_hero">
+                  <div class="card">
+                    <div class="card_img">
                       <div>
-                        <p class="card_discount_title">{{ course.discounted_price }} сом</p>
+                        <p class="modal_texte">{{ course.direction }}</p>
+                        <h5 class="modal_texte">{{ course.title }}</h5>
                       </div>
-                      <div class="card_price_minus">{{ course.discount_percent }}%</div>
+                      <img src="{{ course.photo.url }}" style="width: 50px; height: 50px;" alt="{{ course.title }}">
                     </div>
-                    <div class="card_price">
-                      <h1 class="card_price_n">{{ course.monthly_price }}</h1>
-                      <p class="card_price_som">сом/мес,</p>
+                    <div class="card_discount">
+                      <div class="card_discount_head">
+                        <div>
+                          <p class="card_discount_title">{{ course.discounted_price }} сом</p>
+                        </div>
+                        <div class="card_price_minus">{{ course.discount_percent }}%</div>
+                      </div>
+                      <div class="card_price">
+                        <h1 class="card_price_n">{{ course.monthly_price }}</h1>
+                        <p class="card_price_som">сом/мес,</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div class="modal_text" style="flex: 1;">
-                  <form method="POST" class="modalSign_form" action="/">
-                    {% csrf_token %}
-                    <input type="hidden" name="course_id" value="{{ course.id }}">
-                    <input type="text" name="name_register" placeholder="Ваше имя" required>
-                    <div>
-                      <input type="tel" name="phone_register" placeholder="Телефон" required>
-                      <input type="email" name="email_register" placeholder="Email" required>
-                    </div>
-                    <button type="submit" class="btn">Отправить</button>
-                  </form>
+                  <div class="modal_text" style="flex: 1;"> 
+                    <form method="POST" class="modalSign_form" action="/">
+                      {% csrf_token %}
+                      <input type="hidden" name="course_id" value="{{ course.id }}">
+                      <input type="text" name="name_register" placeholder="Ваше имя" required>
+                      <div>
+                        <input type="tel" name="phone_register" placeholder="Телефон" required>
+                        <input type="email" name="email_register" placeholder="Email" required>
+                        <input type="class" name="grade" placeholder="Класс" required>
+                        <input type="parents" name="parent_phone" placeholder="Телефон родителя" required>
+                        <input type="parentsname" name="parents_name" placeholder="ФИО родителя" required>
+                        
+                      </div>
+                      <button type="submit" class="btn">Отправить</button>
+                    </form>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+          {% endfor %}
         </div>
-        {% endfor %}
+
       </div>
-     
+
+      <a href="{% url 'courses' %}" class="btn courses_btn">Все курсы</a>
     </div>
+  </section>
 
-    <a href="{% url 'courses' %}" class="btn courses_btn">Все курсы</a>
-  </div>
-</section>
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Функции для блокировки и возврата скролла
+      const disableScroll = () => {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+        document.body.dataset.scrollY = scrollY;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${scrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+      };
 
-<!-- JS -->
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Функции для блокировки и возврата скролла
-    const disableScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      document.body.dataset.scrollY = scrollY;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
-    };
+      const enableScroll = () => {
+        const scrollY = document.body.dataset.scrollY || 0;
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+        window.scrollTo(0, parseInt(scrollY));
+      };
 
-    const enableScroll = () => {
-      const scrollY = document.body.dataset.scrollY || 0;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-      window.scrollTo(0, parseInt(scrollY));
-    };
-
-    // Открытие модалки
-    document.querySelectorAll('.modal-trigger').forEach(link => {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        const modalId = this.getAttribute('href').replace('#', '');
-        const modal = document.getElementById(modalId);
-        if (modal) {
-          document.body.appendChild(modal);
-          modal.style.display = 'block';
-          modal.style.position = 'fixed';
-          disableScroll(); // Блокируем скролл
-          modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+      // Открытие модалки
+      document.querySelectorAll('.modal-trigger').forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const modalId = this.getAttribute('href').replace('#', '');
+          const modal = document.getElementById(modalId);
+          if (modal) {
+            document.body.appendChild(modal);
+            modal.style.display = 'block';
+            modal.style.position = 'fixed';
+            disableScroll(); // Блокируем скролл
+            modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
       });
-    });
 
-    // Клик вне модалки — закрытие
-    document.addEventListener('click', function (e) {
-      const openModal = document.querySelector('.modal[style*="display: block"]');
-      if (openModal && !e.target.closest('.modal_box') && !e.target.closest('.modal-trigger')) {
-        openModal.style.display = 'none';
-        enableScroll(); // Возвращаем скролл
-      }
-    });
-
-    // Закрытие по кнопке
-    document.querySelectorAll('.modal_close').forEach(button => {
-      button.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const modalId = this.getAttribute('data-close');
-        const modal = document.getElementById(modalId);
-        if (modal) {
-          modal.style.display = 'none';
+      // Клик вне модалки — закрытие
+      document.addEventListener('click', function (e) {
+        const openModal = document.querySelector('.modal[style*="display: block"]');
+        if (openModal && !e.target.closest('.modal_box') && !e.target.closest('.modal-trigger')) {
+          openModal.style.display = 'none';
           enableScroll(); // Возвращаем скролл
         }
       });
-    });
 
-    // Закрытие по Esc
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal').forEach(modal => {
-          modal.style.display = 'none';
+      // Закрытие по кнопке
+      document.querySelectorAll('.modal_close').forEach(button => {
+        button.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const modalId = this.getAttribute('data-close');
+          const modal = document.getElementById(modalId);
+          if (modal) {
+            modal.style.display = 'none';
+            enableScroll(); // Возвращаем скролл
+          }
         });
-        enableScroll(); // Возвращаем скролл
-      }
-    });
+      });
 
-    // Инициализация свайпера
-    const swiper = new Swiper('.courses-slider', {
-      slidesPerView: 2.5,
-      spaceBetween: 20,
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-      breakpoints: {
-        320: {
-          slidesPerView: 1.2,
-          spaceBetween: 10
-        },
-        576: {
-          slidesPerView: 1.5,
-          spaceBetween: 15
-        },
-        768: {
-          slidesPerView: 2,
-          spaceBetween: 20
-        },
-        1200: {
-          slidesPerView: 2.5,
-          spaceBetween: 20
+      // Закрытие по Esc
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal').forEach(modal => {
+            modal.style.display = 'none';
+          });
+          enableScroll(); // Возвращаем скролл
         }
-      }
-    });
-  });
-</script>
+      });
 
-  
+      // Инициализация свайпера
+      const swiper = new Swiper('.courses-slider', {
+        slidesPerView: 2.5,
+        spaceBetween: 20,
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: 1.2,
+            spaceBetween: 10
+          },
+          576: {
+            slidesPerView: 1.5,
+            spaceBetween: 15
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 20
+          },
+          1200: {
+            slidesPerView: 2.5,
+            spaceBetween: 20
+          }
+        }
+      });
+    });
+  </script>
+
+
 
 
   <section id="teachers">
@@ -352,7 +361,7 @@
           </div>
           {% endfor %}
         </div>
-  
+
         <div class="teachers_info">
           {% for teacher in teachers %}
           <div class="teacher_info_block">
@@ -367,7 +376,7 @@
               <p>Достижения:</p>
               <div class="teacher_info_block_achivements">
                 {% for ach in teacher.achievements.all %}
-                  <h5>{{ ach.text }}</h5>
+                <h5>{{ ach.text }}</h5>
                 {% endfor %}
                 <h5>{{ teacher.experience }}</h5>
               </div>
@@ -379,234 +388,43 @@
     </div>
   </section>
   <!--questions  -->
-  <section id="questions">
-    <div class="container">
-      <div class="questions">
-        <div class="questions_text">
-          <h4>{{settings.feedback}}</h4>
-          <p>{{settings.feedback_description|safe}}</p>
-        </div>
-
-        <form class="questions_form" method="POST">
-          {% csrf_token %}python
-          
-          <!-- ФИО -->
-          <input type="text" name="name_register" placeholder="Фамилия Имя" required>
-          
-          <!-- Класс/Университет -->
-          <input type="text" name="grade" placeholder="Класс / Университет">
-
-          <!-- Телефон ученика -->
-          <input type="tel" name="student_phone" placeholder="Телефон ученика">
-
-          <!-- Телефон родителя (WhatsApp) -->
-          <input type="tel" name="phone_register" placeholder="Телефон родителя (WhatsApp)" required>
-
-          <!-- Email -->
-          <input type="email" name="email_register" placeholder="Электронная почта">
-
-          <!-- Причина изучения -->
-          <textarea name="reason" placeholder="Почему хочешь изучать английский?"></textarea>
-
-          <!-- Планы после школы -->
-          <textarea name="plans" placeholder="Планы после окончания школы"></textarea>
-
-          <!-- Время -->
-          <div>
-            <label><input type="radio" name="study_time" value="30 минут"> 30 минут</label>
-            <label><input type="radio" name="study_time" value="1 час"> 1 час</label>
-            <label><input type="radio" name="study_time" value="Больше 1 часа"> Больше 1 часа</label>
-          </div>
-
-          <!-- Навыки -->
-          <textarea name="skills" placeholder="Что хочешь научиться на английском?"></textarea>
-
-          <!-- Готовность -->
-          <div>
-            <label><input type="radio" name="ready" value="Да"> Да</label>
-            <label><input type="radio" name="ready" value="Нет"> Нет</label>
-          </div>
-
-          <button type="submit" class="btn">Отправить</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-
-  <style>
-
-
-   :root{
-        --bg: #f4f6fa;
-        --card: #ffffff;
-        --accent: #1aee5a;
-        --accent-dark: #12f055;
-        --muted: #6b7280;
-        --text: #1f2937;
-        --radius: 16px;
-        --shadow: 0 10px 30px rgba(0,0,0,0.12);
-        font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      }
-
-      body{
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-      }
-
-      #questions{
-        padding: 80px 150px;
-      }
-
-      #questions .container{
-        max-width: 1300px;
-        margin: 0 auto;
-      }
-
-      .questions{
-        display: grid;
-        grid-template-columns: 1fr 600px;
-        gap: 50px;
-        align-items: flex-start;
-      }
-
-      /* Текстовая часть */
-      .questions_text h4{
-        font-size: 32px;
-        font-weight: 700;
-        margin: 0 0 20px 0;
-        color: var(--accent-dark);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .questions_text p{
-        font-size: 18px;
-        line-height: 1.8;
-        color: var(--muted);
-        max-width: 90%;
-      }
-
-      /* Форма */
-      .questions_form{
-        background: var(--card);
-        padding: 35px;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .questions_form input,
-      .questions_form textarea{
-        width: 100%;
-        padding: 16px 18px;
-        border-radius: 14px;
-        border: 2px solid #e0e2e5;
-        background: #ffffff;
-        font-size: 16px;
-        font-weight: 500;
-        color: var(--text);
-        transition: border-color .3s, box-shadow .3s, background .3s;
-      }
-
-      .questions_form input:focus,
-      .questions_form textarea:focus{
-        background: #fff;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 5px rgba(37,99,235,0.2);
-        outline: none;
-      }
-
-      .questions_form > div{
-        display: flex;
-        gap: 18px;
-      }
-
-      .questions_form > div input{
-        flex: 1;
-      }
-
-      .questions_form textarea{
-        min-height: 120px;
-        resize: vertical;
-      }
-
-      /* Кнопка */
-      .questions_form .btn{
-        margin-top: 15px;
-        padding: 16px 28px;
-        border-radius: 14px;
-        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-        color: #fff;
-        border: none;
-        font-weight: 600;
-        font-size: 16px;
-        cursor: pointer;
-        box-shadow: 0 10px 30px rgba(37,99,235,0.3);
-        transition: transform .2s ease, box-shadow .2s ease, opacity .2s;
-      }
-
-      .questions_form .btn:hover{
-        transform: translateY(-3px);
-        box-shadow: 0 15px 40px rgba(37,99,235,0.4);
-        opacity: 0.95;
-      }
-
-      .questions_form .btn:active{
-        transform: translateY(0);
-        box-shadow: 0 8px 25px rgba(37,99,235,0.25);
-      }
-
-      /* Адаптив */
-      @media (max-width: 1200px){
-        .questions{
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-
 
   <!-- contact -->
-<!-- contact -->
-<section id="contact">
-  <div class="container ">
-    <div class="contact">
-      <div class="contact_text">
-        <h2 class="">Контакты</h2>
+  <!-- contact -->
+  <section id="contact">
+    <div class="container ">
+      <div class="contact">
+        <div class="contact_text">
+          <h2 class="">Контакты</h2>
 
-        <h3>Номер телефона</h3>
-        <div class="contact_nomer">
-          <a href="">{{ contact.phone_numbers|safe }}</a>
-        </div>
+          <h3>Номер телефона</h3>
+          <div class="contact_nomer">
+            <a href="">{{ contact.phone_numbers|safe }}</a>
+          </div>
 
-        <h3>Email</h3>
-        <a href="{{ contact.links_email }}">{{ contact.email }}</a>
+          <h3>Email</h3>
+          <a href="{{ contact.links_email }}">{{ contact.email }}</a>
 
-        <h3>Адреса</h3>
-        <ul>
-          {% for addr in contact.addresses.all %}
+          <h3>Адреса</h3>
+          <ul>
+            {% for addr in contact.addresses.all %}
             <li>
               <a href="{{ addr.link }}" target="_blank">{{ addr.address }}</a>
             </li>
-          {% empty %}
+            {% empty %}
             <li>Адреса пока не добавлены</li>
-          {% endfor %}
-        </ul>
-      </div>
+            {% endfor %}
+          </ul>
+        </div>
 
-      <div class="contact_map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3033.8528373725794!2d72.80491967553203!3d40.50063715052899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38bdaf414ac6d769%3A0xc824444d158c6f43!2sAmerican%20Dream%20Osh!5e0!3m2!1sru!2skg!4v1701691901718!5m2!1sru!2skg"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <div class="contact_map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3033.8528373725794!2d72.80491967553203!3d40.50063715052899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38bdaf414ac6d769%3A0xc824444d158c6f43!2sAmerican%20Dream%20Osh!5e0!3m2!1sru!2skg!4v1701691901718!5m2!1sru!2skg"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
       </div>
     </div>
-  </div>
   </section>
 
 
@@ -626,9 +444,9 @@
         <div class="social-madia ul-con">
           <h2>Соц. сети</h2>
           <ul>
-           <li> <a href="{{ settings.linksinsta }}" target="_blank">Instagram</a></li>
-           <li> <a href="{{ settings.linksyoutube }}" target="_blank">Youtube</a></li>
-           <li> <a href="{{ settings.linkstiktok }}" target="_blank">Tik-tok</a></li>
+            <li> <a href="{{ settings.linksinsta }}" target="_blank">Instagram</a></li>
+            <li> <a href="{{ settings.linksyoutube }}" target="_blank">Youtube</a></li>
+            <li> <a href="{{ settings.linkstiktok }}" target="_blank">Tik-tok</a></li>
           </ul>
         </div>
         <div class="contacts ul-con">

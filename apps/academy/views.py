@@ -31,20 +31,20 @@ def settings(request):
                 )
 
                 whatsapp_number = '996504736767'
-                api_key = '9478477'
+                api_key = '9438761'
                 message = (
                     f"📚 Новая заявка:\n"
                     f"👤 {name_register}\n"
                     f"📞 {phone_register}\n"
                     f"📧 {email_register}\n"
-                    f"🎓 {course.title}"
+                    f"🎓 {course.title}\n"
                 )
                 requests.get(
                     f"https://api.callmebot.com/whatsapp.php?phone={whatsapp_number}&text={requests.utils.quote(message)}&apikey={api_key}"
                 )
             except Exception as e:
                 print(f"Ошибка: {e}")
-            return redirect('/')   # ✅ возврат даже при ошибке
+            return redirect('/')  
 
         else:
             name = request.POST.get('name')

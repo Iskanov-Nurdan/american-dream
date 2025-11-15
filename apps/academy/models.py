@@ -232,31 +232,119 @@ class CoursesModel(models.Model):
         verbose_name_plural = 'модельное окно'
 
 class CourseApplication(models.Model):
-    full_name = models.CharField(max_length=255)
-    phone = models.CharField(max_length=50)
-    email = models.EmailField(blank=True, null=True)
-    course = models.ForeignKey(Courses, on_delete=models.CASCADE)
+    full_name = models.CharField(
+        max_length=255,
+        verbose_name="ФИО ученика"
+    )
+    phone = models.CharField(
+        max_length=50,
+        verbose_name="Телефон ученика"
+    )
+    email = models.EmailField(
+        blank=True,
+        null=True,
+        verbose_name="Email ученика"
+    )
+    grade = models.CharField(
+        max_length=50,
+        blank=True,
+        null=True,
+        verbose_name="Класс"
+    )
 
-    # Новые поля анкеты
-    grade = models.CharField(max_length=50, blank=True, null=True) 
-    student_phone = models.CharField(max_length=50, blank=True, null=True)
-    parent_phone = models.CharField(max_length=50, blank=True, null=True)
-    reason = models.TextField(blank=True, null=True)
-    plans = models.TextField(blank=True, null=True)
-    study_time = models.CharField(max_length=50, blank=True, null=True) 
-    skills = models.TextField(blank=True, null=True)
-    ready = models.CharField(max_length=10, blank=True, null=True) 
+    course = models.ForeignKey(
+        Courses,
+        on_delete=models.CASCADE,
+        verbose_name="Курс"
+    )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    # 🔹 Общие поля анкеты
+    parent_phone = models.CharField(
+        max_length=50,
+        blank=True,
+        null=True,
+        verbose_name="Телефон родителя"
+    )
+    reason = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name="Причина выбора курса"
+    )
+    plans = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name="Планы на будущее"
+    )
+    study_time = models.CharField(
+        max_length=50,
+        choices=[
+            ("1 час", "1 час"),
+            ("2 часа", "2 часа"),
+            ("3 часа", "3 часа"),
+        ],
+        blank=True,
+        null=True,
+        verbose_name="Время на учебу"
+    )
+    choice = models.CharField(
+        max_length=50,
+        choices=[
+            ("ДА", "ДА"),
+            ("НЕТ", "НЕТ"),
+        ],
+        blank=True,
+        null=True,
+        verbose_name="Выбор"
+    )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    # 🔹 IT-specific поля
+    it_interest = models.CharField(
+        max_length=255,
+        choices=[
+            ('games', 'Создавать игры и приложения'),
+            ('design', 'Дизайн сайтов и приложений'),
+            ('programming', 'Программирование и решение задач'),
+        ],
+        blank=True,
+        null=True,
+        verbose_name="Что тебе интереснее в IT?"
+    )
+
+    it_project = models.CharField(
+        max_length=255,
+        choices=[
+            ('mobile_game', 'Мобильная игра'),
+            ('social_network', 'Социальная сеть для друзей'),
+            ('study_app', 'Приложение для учёбы или организации времени'),
+        ],
+        blank=True,
+        null=True,
+        verbose_name="Какое приложение ты бы создал?"
+    )
+
+    it_motivation = models.CharField(
+        max_length=255,
+        choices=[
+            ('projects', 'Создавать свои проекты'),
+            ('career', 'Карьера и высокая зарплата'),
+            ('hackathons', 'Участие в конкурсах и хакатонах'),
+        ],
+        blank=True,
+        null=True,
+        verbose_name="Что тебя мотивирует учиться в IT?"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Дата подачи заявки"
+    )
 
     def __str__(self):
-        return f"{self.full_name} - {self.course.title}"
-    class Meta:
-        verbose_name_plural = 'заявление на курсы'
-    
+        return f"{self.full_name} — {self.course.title}"
 
+    class Meta:
+        verbose_name = "Заявление на курс"
+        verbose_name_plural = "Заявления на курсы"
 
 class Feedback(models.Model):
     name = models.CharField(max_length=255, verbose_name="Имя")
@@ -301,3 +389,4 @@ class AboutStudents(models.Model):
         
     class Meta:
         verbose_name_plural = 'Студенты'
+        

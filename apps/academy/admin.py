@@ -9,7 +9,6 @@ admin.site.register(Settings)
 admin.site.register(TypeCourse)
 admin.site.register(CoursesModel)
 admin.site.register(CoursesPage)
-admin.site.register(CourseApplication)
 admin.site.register(AboutPage)
 admin.site.register(AboutObjects)
 admin.site.register(AboutObjects2)
@@ -20,6 +19,21 @@ class AboutStudentsAdmin(admin.ModelAdmin):
     list_filter = ('release_year',)  # Добавляет фильтр по году в админке
 
 admin.site.register(AboutStudents, AboutStudentsAdmin)
+
+@admin.register(CourseApplication)
+class CourseApplicationAdmin(admin.ModelAdmin):
+    list_display = (
+        'full_name', 
+        'course', 
+        'phone', 
+        'grade', 
+        'parent_phone',
+        'created_at'
+    )
+    list_filter = ('course', 'created_at')
+    search_fields = ('full_name', 'phone', 'email')
+    ordering = ('-created_at',)
+
 
 class AchievementInline(admin.TabularInline):
     model = Achievement
